@@ -30,6 +30,36 @@ function NavIcon({ name }: { name: NavLabelKey }) {
           <rect x="14" y="14" width="7" height="7" rx="1.5" />
         </svg>
       );
+    case "customers":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" strokeLinecap="round" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" strokeLinecap="round" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" strokeLinecap="round" />
+        </svg>
+      );
+    case "areas":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
+          <circle cx="12" cy="11" r="2.2" />
+        </svg>
+      );
+    case "plans":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" strokeLinejoin="round" />
+          <circle cx="7" cy="7" r="1.5" />
+        </svg>
+      );
+    case "bills":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V8l-5-6Z" strokeLinejoin="round" />
+          <path d="M8 10h8M8 14h5" strokeLinecap="round" />
+        </svg>
+      );
     case "finance":
       return (
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
@@ -41,8 +71,16 @@ function NavIcon({ name }: { name: NavLabelKey }) {
     case "operations":
       return (
         <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-          <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
-          <circle cx="12" cy="11" r="2.2" />
+          <rect x="1" y="6" width="14" height="10" rx="1.5" />
+          <path d="M15 9h4l3 3v4h-7V9Z" strokeLinejoin="round" />
+          <circle cx="6" cy="18" r="2" />
+          <circle cx="18" cy="18" r="2" />
+        </svg>
+      );
+    case "messages":
+      return (
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" strokeLinejoin="round" />
         </svg>
       );
     case "admin":
@@ -110,8 +148,17 @@ export function RoleNavBar({ children }: RoleNavBarProps) {
         setAccountMenuOpen(false);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setAccountMenuOpen(false);
+      }
+    }
     document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   async function handleSignOut() {
@@ -134,6 +181,7 @@ export function RoleNavBar({ children }: RoleNavBarProps) {
         >
           <Link
             href="/dashboard"
+            aria-label={compactMode ? "EcoCollect Dashboard" : undefined}
             className="rounded-lg"
             onClick={() => setMobileOpen(false)}
           >
@@ -331,6 +379,8 @@ export function RoleNavBar({ children }: RoleNavBarProps) {
               type="button"
               onClick={() => void handleSignOut()}
               disabled={isSigningOut}
+              aria-label={compactMode ? STRINGS.auth.signOutButton : undefined}
+              title={compactMode ? STRINGS.auth.signOutButton : undefined}
               className="eco-btn-secondary mt-3 flex w-full items-center justify-center gap-2 px-3 py-2 text-xs"
             >
               <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

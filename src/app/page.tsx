@@ -20,20 +20,25 @@ export default function HomePage() {
         }}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link href="/" className="rounded-lg">
-            <BrandLogo variant="full" showTagline />
+          <Link href="/" className="min-w-0 rounded-lg">
+            <span className="hidden sm:inline-flex">
+              <BrandLogo variant="full" showTagline />
+            </span>
+            <span className="inline-flex sm:hidden">
+              <BrandLogo variant="compact" />
+            </span>
           </Link>
 
-          <nav className="flex items-center gap-2 sm:gap-3">
+          <nav className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/brand"
-              className="eco-btn-secondary hidden px-3.5 py-2 text-xs sm:inline-flex"
+              className="eco-btn-secondary hidden whitespace-nowrap px-3.5 py-2 text-xs sm:inline-flex"
             >
               {STRINGS.app.brandPreviewButton}
             </Link>
             <Link
               href="/login"
-              className="eco-btn-primary inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm"
+              className="eco-btn-primary inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2 text-xs sm:px-4 sm:text-sm"
             >
               <span>{STRINGS.app.goToLoginButton}</span>
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">

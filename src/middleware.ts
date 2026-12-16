@@ -2,7 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { canRoleAccessPath } from "@/lib/auth/roles";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/finance", "/operations", "/admin"];
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/customers",
+  "/areas",
+  "/plans",
+  "/bills",
+  "/finance",
+  "/operations",
+  "/messages",
+  "/admin",
+];
 
 function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PREFIXES.some(
@@ -38,8 +48,13 @@ export const config = {
   matcher: [
     "/login",
     "/dashboard/:path*",
+    "/customers/:path*",
+    "/areas/:path*",
+    "/plans/:path*",
+    "/bills/:path*",
     "/finance/:path*",
     "/operations/:path*",
+    "/messages/:path*",
     "/admin/:path*",
   ],
 };

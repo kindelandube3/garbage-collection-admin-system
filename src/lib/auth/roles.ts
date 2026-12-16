@@ -1,6 +1,15 @@
 export type UserRole = "admin" | "finance" | "operations";
 
-export type NavLabelKey = "dashboard" | "finance" | "operations" | "admin";
+export type NavLabelKey =
+  | "dashboard"
+  | "areas"
+  | "customers"
+  | "plans"
+  | "bills"
+  | "finance"
+  | "operations"
+  | "messages"
+  | "admin";
 
 export interface RoleNavItem {
   href: string;
@@ -15,6 +24,26 @@ export const ROLE_NAV_ITEMS: readonly RoleNavItem[] = [
     allowedRoles: ["admin", "finance", "operations"],
   },
   {
+    href: "/customers",
+    labelKey: "customers",
+    allowedRoles: ["admin", "finance", "operations"],
+  },
+  {
+    href: "/areas",
+    labelKey: "areas",
+    allowedRoles: ["admin", "operations"],
+  },
+  {
+    href: "/plans",
+    labelKey: "plans",
+    allowedRoles: ["admin", "finance"],
+  },
+  {
+    href: "/bills",
+    labelKey: "bills",
+    allowedRoles: ["admin", "finance"],
+  },
+  {
     href: "/finance",
     labelKey: "finance",
     allowedRoles: ["admin", "finance"],
@@ -23,6 +52,11 @@ export const ROLE_NAV_ITEMS: readonly RoleNavItem[] = [
     href: "/operations",
     labelKey: "operations",
     allowedRoles: ["admin", "operations"],
+  },
+  {
+    href: "/messages",
+    labelKey: "messages",
+    allowedRoles: ["admin", "finance", "operations"],
   },
   {
     href: "/admin",
