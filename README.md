@@ -59,6 +59,16 @@ To apply the first migration in Supabase:
 3. Open **SQL Editor** in Supabase, paste the contents of `supabase/migrations/0001_initial_schema.sql`, and click **Run**.
 4. Open **Table Editor** to verify all 8 tables (`companies`, `users`, `areas`, `plans`, `customers`, `bills`, `payments`, `messages`) were created.
 
+### Load Synthetic Seed Data (Task S5)
+
+Run one command to load 1 fake company, 3 staff accounts (`admin`, `finance`, `operations`), 3 areas, 2 billing plans, and 50 synthetic customers:
+
+```bash
+npm run seed
+```
+
+*(On Windows PowerShell, use `npm.cmd run seed`. The script is safe to re-run and will not create duplicate records.)*
+
 ## Available Scripts
 
 - `npm run dev` — Start the local development server
