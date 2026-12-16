@@ -156,7 +156,7 @@ export default function PlansPage() {
     <RoleNavBar>
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <PageHeader
-          eyebrow="Phase 1 · Task B4"
+          eyebrow="Finance & Billing"
           title="Plans &"
           titleAccent="Rates"
           description="Configure household and commercial service tiers that monthly bill runs read from."

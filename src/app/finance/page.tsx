@@ -183,7 +183,7 @@ export default function FinancePage() {
     <RoleNavBar>
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <PageHeader
-          eyebrow="Phase 1 · Task B8 · Admin & Finance"
+          eyebrow="Finance & Billing"
           title="Finance &"
           titleAccent="Collections"
           description="Filter paid, unpaid, part-paid, and overdue accounts by area and month, and export CSV reports."

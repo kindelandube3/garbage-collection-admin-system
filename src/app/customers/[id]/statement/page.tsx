@@ -178,7 +178,7 @@ export default function CustomerStatementPage() {
     <RoleNavBar>
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <PageHeader
-          eyebrow="Phase 1 · Task B7 · Printable Statement"
+          eyebrow="Account Statement"
           title={data?.customer.full_name || "Customer"}
           titleAccent="Statement"
           description={

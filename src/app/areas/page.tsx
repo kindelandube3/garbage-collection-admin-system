@@ -140,7 +140,7 @@ export default function AreasPage() {
     <RoleNavBar>
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <PageHeader
-          eyebrow="Phase 1 · Task B1"
+          eyebrow="Collection Operations"
           title="Collection Areas &"
           titleAccent="Routes"
           description="Manage service zones and each area's usual weekly waste collection day."

@@ -11,7 +11,14 @@ import {
 } from "@/repositories/staffRepository";
 import { ValidationError } from "@/services/areaService";
 
-const VALID_ROLES: readonly UserRole[] = ["admin", "finance", "operations"];
+const VALID_ROLES: readonly UserRole[] = [
+  "admin",
+  "finance",
+  "operations",
+  "supervisor",
+  "support",
+  "fleet_manager",
+];
 
 export async function getAdminOverview(companyId: string) {
   const [company, staff, recentBills, recentPayments, recentMessages] =

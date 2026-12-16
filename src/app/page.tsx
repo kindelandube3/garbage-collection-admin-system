@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
-import { HealthStatusCard } from "@/components/HealthStatusCard";
 import { STRINGS } from "@/lib/strings";
 import { BRAND_CONFIG } from "@/lib/theme";
 
@@ -11,11 +10,11 @@ export default function HomePage() {
       className="flex min-h-screen flex-col"
       style={{ backgroundColor: "var(--color-bg)" }}
     >
-      {/* Branded Top Navigation */}
+      {/* Commercial SaaS Top Navigation */}
       <header
         className="sticky top-0 z-30 border-b backdrop-blur-md"
         style={{
-          backgroundColor: "rgba(7, 27, 18, 0.88)",
+          backgroundColor: "rgba(7, 27, 18, 0.9)",
           borderColor: "var(--color-border)",
         }}
       >
@@ -31,10 +30,10 @@ export default function HomePage() {
 
           <nav className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
-              href="/brand"
-              className="eco-btn-secondary hidden whitespace-nowrap px-3.5 py-2 text-xs sm:inline-flex"
+              href="/portal"
+              className="eco-btn-secondary whitespace-nowrap px-3.5 py-2 text-xs sm:text-sm"
             >
-              {STRINGS.app.brandPreviewButton}
+              {STRINGS.app.goToPortalButton}
             </Link>
             <Link
               href="/login"
@@ -49,10 +48,10 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-12 px-4 py-8 sm:px-6 sm:py-12">
         {/* Photographic Hero Section */}
         <section className="eco-card eco-animate-enter relative overflow-hidden">
-          <div className="relative min-h-[380px] p-6 sm:min-h-[430px] sm:p-12 lg:flex lg:items-center">
+          <div className="relative min-h-[400px] p-6 sm:min-h-[450px] sm:p-12 lg:flex lg:items-center">
             <Image
               src={BRAND_CONFIG.assets.heroTruckPhoto}
               alt="Modern green EcoCollect waste collection truck operating in a clean city"
@@ -86,7 +85,13 @@ export default function HomePage() {
               </span>
 
               <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-                {STRINGS.landing.heroHeadline}
+                Smarter Waste Management.{" "}
+                <span
+                  className="font-editorial-italic"
+                  style={{ color: "var(--color-primary-soft)" }}
+                >
+                  Cleaner Communities.
+                </span>
               </h1>
 
               <p
@@ -107,18 +112,18 @@ export default function HomePage() {
                   </svg>
                 </Link>
                 <Link
-                  href="/dashboard"
+                  href="/portal"
                   className="eco-btn-secondary inline-flex items-center px-5 py-3 text-sm"
                 >
-                  {STRINGS.app.goToDashboardButton}
+                  {STRINGS.app.goToPortalButton}
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Operations Platform Pillars */}
-        <section className="eco-animate-enter-delay space-y-5">
+        {/* Enterprise Capabilities */}
+        <section className="eco-animate-enter-delay space-y-6">
           <div className="max-w-2xl">
             <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
               {STRINGS.landing.pillarsTitle}
@@ -158,9 +163,6 @@ export default function HomePage() {
             ))}
           </div>
         </section>
-
-        {/* Live System Health Verification */}
-        <HealthStatusCard />
       </main>
 
       <footer
