@@ -336,7 +336,7 @@ export default function CustomersPage() {
     <RoleNavBar>
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <PageHeader
-          eyebrow="Phase 1 · Tasks B2 & B3"
+          eyebrow="Customer Management"
           title="Customer"
           titleAccent="Directory"
           description="Search, filter by area, add or edit households and businesses, import CSV lists, and open printable customer statements."

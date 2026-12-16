@@ -351,7 +351,7 @@ export default function BillsPage() {
     <RoleNavBar>
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <PageHeader
-          eyebrow="Phase 1 · Tasks B5, B6, B9 & W5"
+          eyebrow="Finance & Billing"
           title="Monthly Bills &"
           titleAccent="Payments"
           description="Generate monthly bills for all active customers, record cash, mobile money, or bank payments, and notify customers."
@@ -400,7 +400,7 @@ export default function BillsPage() {
             badgeTone="info"
           />
           <StatCard
-            label="Due in Next 5 Days (B9)"
+            label="Due in Next 5 Days"
             value={String(dueSoonBills.length)}
             badgeLabel="Unpaid upcoming"
             badgeTone={dueSoonBills.length > 0 ? "warning" : "success"}
@@ -411,7 +411,7 @@ export default function BillsPage() {
                 className="text-xs font-semibold uppercase tracking-wider"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                5-Day Due Reminders (W6)
+                5-Day Due Reminders
               </p>
               <p className="mt-2 text-xs" style={{ color: "var(--color-text-muted)" }}>
                 Queue WhatsApp reminders for all opted-in unpaid customers due

@@ -51,9 +51,9 @@ export default function AdminPage() {
   const [newName, setNewName] = useState("");
   const [newEmail, setNewEmail] = useState("");
   const [newPassword, setNewPassword] = useState("");
-  const [newRole, setNewRole] = useState<"admin" | "finance" | "operations">(
-    "operations"
-  );
+  const [newRole, setNewRole] = useState<
+    "admin" | "finance" | "operations" | "supervisor" | "support" | "fleet_manager"
+  >("operations");
   const [staffFormError, setStaffFormError] = useState<string | null>(null);
   const [isSavingStaff, setIsSavingStaff] = useState(false);
 
@@ -263,7 +263,7 @@ export default function AdminPage() {
     <RoleNavBar>
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <PageHeader
-          eyebrow="Admin Only · Task T3 Governance"
+          eyebrow="Configuration"
           title="Admin, Staff &"
           titleAccent="Audit Trail"
           description="Manage company settings, staff roles and access, and review who created bills, recorded payments, or sent WhatsApp messages."
@@ -374,7 +374,7 @@ export default function AdminPage() {
 
         {/* Audit Trail (Task T3) */}
         <section className="space-y-3">
-          <h2 className="text-lg font-bold">Activity & Audit Trail (Task T3)</h2>
+          <h2 className="text-lg font-bold">Activity & Audit Trail</h2>
           <DataTable
             columns={auditCols}
             rows={activity}
@@ -458,14 +458,23 @@ export default function AdminPage() {
                 value={newRole}
                 onChange={(e) =>
                   setNewRole(
-                    e.target.value as "admin" | "finance" | "operations"
+                    e.target.value as
+                      | "admin"
+                      | "finance"
+                      | "operations"
+                      | "supervisor"
+                      | "support"
+                      | "fleet_manager"
                   )
                 }
                 className="eco-input w-full px-3.5 py-2.5 text-sm"
               >
                 <option value="operations">Operations</option>
                 <option value="finance">Finance</option>
-                <option value="admin">Admin</option>
+                <option value="supervisor">Supervisor</option>
+                <option value="support">Customer Support</option>
+                <option value="fleet_manager">Fleet Manager</option>
+                <option value="admin">Administrator</option>
               </select>
             </FormField>
           </form>

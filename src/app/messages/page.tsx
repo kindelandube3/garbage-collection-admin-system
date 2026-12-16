@@ -272,7 +272,7 @@ export default function MessagesPage() {
     <RoleNavBar>
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         <PageHeader
-          eyebrow="Phase 2 · Tasks W1–W10"
+          eyebrow="Communication"
           title="WhatsApp"
           titleAccent="Notifications"
           description="Send approved templates to one customer, an area, unpaid accounts, or everyone while automatically enforcing STOP opt-outs."
@@ -344,20 +344,20 @@ export default function MessagesPage() {
                 className="eco-input w-full px-3 py-2.5 text-sm"
               >
                 <option value="collection_coming">
-                  Collection Coming to Your Area (W7)
+                  Collection Coming to Your Area
                 </option>
                 <option value="missed_pickup">
-                  Missed or Delayed Collection (W8)
+                  Missed or Delayed Collection
                 </option>
-                <option value="bills_ready">Bills Are Ready (W5)</option>
+                <option value="bills_ready">Bills Are Ready</option>
                 <option value="bill_due_5_days">
-                  Bill Due in 5 Days (W6)
+                  Bill Due in 5 Days
                 </option>
-                <option value="hello_world">Meta hello_world Test (W1)</option>
+                <option value="hello_world">WhatsApp Connectivity Test</option>
               </select>
             </FormField>
 
-            <FormField id="msg-audience" label="Recipients (W4)" required>
+            <FormField id="msg-audience" label="Recipients" required>
               <select
                 id="msg-audience"
                 value={audience}
@@ -410,7 +410,7 @@ export default function MessagesPage() {
             )}
 
             {templateName === "missed_pickup" && (
-              <FormField id="msg-new-date" label="New Collection Date (W8)">
+              <FormField id="msg-new-date" label="New Collection Date">
                 <input
                   id="msg-new-date"
                   type="date"
