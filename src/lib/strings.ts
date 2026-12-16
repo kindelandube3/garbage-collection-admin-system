@@ -98,8 +98,13 @@ export const STRINGS = {
   },
   nav: {
     dashboard: "Dashboard",
-    finance: "Finance & Billing",
-    operations: "Operations & Areas",
+    customers: "Customers",
+    areas: "Areas & Routes",
+    plans: "Plans & Rates",
+    bills: "Bills & Payments",
+    finance: "Finance Reports",
+    operations: "Operations Hub",
+    messages: "WhatsApp",
     admin: "Admin & Staff",
   },
   roles: {

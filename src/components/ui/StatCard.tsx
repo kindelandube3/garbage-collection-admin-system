@@ -41,7 +41,7 @@ export function StatCard({
         )}
       </div>
 
-      <p className="font-mono-numeric mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+      <p className="font-mono-numeric mt-3 whitespace-nowrap text-xl font-bold tracking-tight xl:text-2xl">
         {value}
       </p>
 
