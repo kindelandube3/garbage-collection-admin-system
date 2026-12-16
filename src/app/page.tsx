@@ -1,75 +1,177 @@
+import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { HealthStatusCard } from "@/components/HealthStatusCard";
 import { STRINGS } from "@/lib/strings";
+import { BRAND_CONFIG } from "@/lib/theme";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-8 px-6 py-12">
-      <header className="space-y-3">
-        <span
-          className="inline-block rounded-full px-3 py-1 text-xs font-semibold"
-          style={{
-            backgroundColor: "var(--color-success-bg)",
-            color: "var(--color-success-text)",
-          }}
-        >
-          {STRINGS.app.phaseBadge}
-        </span>
-        <h1 className="text-3xl font-bold tracking-tight">
-          {STRINGS.app.defaultName}
-        </h1>
-        <p className="text-base" style={{ color: "var(--color-text-muted)" }}>
-          {STRINGS.app.subtitle}
-        </p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Link
-            href="/login"
-            className="rounded-lg px-4 py-2 text-sm font-semibold text-white"
-            style={{ backgroundColor: "var(--color-primary)" }}
-          >
-            {STRINGS.app.goToLoginButton}
-          </Link>
-          <Link
-            href="/dashboard"
-            className="rounded-lg border px-4 py-2 text-sm font-semibold"
-            style={{
-              borderColor: "var(--color-border)",
-              color: "var(--color-text)",
-            }}
-          >
-            {STRINGS.app.goToDashboardButton}
-          </Link>
-        </div>
-      </header>
-
-      <HealthStatusCard />
-
-      <section
-        className="rounded-xl border p-6 shadow-sm"
+    <div
+      className="flex min-h-screen flex-col"
+      style={{ backgroundColor: "var(--color-bg)" }}
+    >
+      {/* Branded Top Navigation */}
+      <header
+        className="sticky top-0 z-30 border-b backdrop-blur-md"
         style={{
-          backgroundColor: "var(--color-surface)",
+          backgroundColor: "rgba(7, 27, 18, 0.88)",
           borderColor: "var(--color-border)",
         }}
       >
-        <h2 className="text-lg font-semibold">{STRINGS.architecture.title}</h2>
-        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {STRINGS.architecture.items.map((item) => (
-            <li
-              key={item.name}
-              className="rounded-lg border p-4"
-              style={{ borderColor: "var(--color-border)" }}
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+          <Link href="/" className="rounded-lg">
+            <BrandLogo variant="full" showTagline />
+          </Link>
+
+          <nav className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/brand"
+              className="eco-btn-secondary hidden px-3.5 py-2 text-xs sm:inline-flex"
             >
-              <p className="font-medium">{item.name}</p>
+              {STRINGS.app.brandPreviewButton}
+            </Link>
+            <Link
+              href="/login"
+              className="eco-btn-primary inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm"
+            >
+              <span>{STRINGS.app.goToLoginButton}</span>
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 py-8 sm:px-6 sm:py-12">
+        {/* Photographic Hero Section */}
+        <section className="eco-card eco-animate-enter relative overflow-hidden">
+          <div className="relative min-h-[380px] p-6 sm:min-h-[430px] sm:p-12 lg:flex lg:items-center">
+            <Image
+              src={BRAND_CONFIG.assets.heroTruckPhoto}
+              alt="Modern green EcoCollect waste collection truck operating in a clean city"
+              fill
+              priority
+              sizes="(max-width: 1200px) 100vw, 1152px"
+              className="object-cover object-right"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(95deg, rgba(7,27,18,0.96) 0%, rgba(11,36,24,0.88) 46%, rgba(7,27,18,0.34) 100%)",
+              }}
+            />
+
+            <div className="relative z-10 max-w-xl space-y-5">
+              <span
+                className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold"
+                style={{
+                  backgroundColor: "var(--color-success-bg)",
+                  color: "var(--color-success-text)",
+                  borderColor: "var(--color-success-border)",
+                }}
+              >
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: "var(--color-primary)" }}
+                />
+                {STRINGS.landing.heroEyebrow}
+              </span>
+
+              <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+                {STRINGS.landing.heroHeadline}
+              </h1>
+
               <p
-                className="mt-1 text-sm"
+                className="text-sm leading-relaxed sm:text-base"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                {item.detail}
+                {STRINGS.landing.heroDescription}
               </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </main>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  href="/login"
+                  className="eco-btn-primary inline-flex items-center gap-2 px-5 py-3 text-sm"
+                >
+                  <span>{STRINGS.app.goToLoginButton}</span>
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+                <Link
+                  href="/dashboard"
+                  className="eco-btn-secondary inline-flex items-center px-5 py-3 text-sm"
+                >
+                  {STRINGS.app.goToDashboardButton}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Operations Platform Pillars */}
+        <section className="eco-animate-enter-delay space-y-5">
+          <div className="max-w-2xl">
+            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+              {STRINGS.landing.pillarsTitle}
+            </h2>
+            <p
+              className="mt-1.5 text-sm"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              {STRINGS.landing.pillarsSubtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {STRINGS.landing.pillars.map((pillar, index) => (
+              <article
+                key={pillar.title}
+                className="eco-card eco-card-interactive p-5"
+              >
+                <span
+                  className="font-mono-numeric inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold"
+                  style={{
+                    backgroundColor: "var(--color-success-bg)",
+                    color: "var(--color-primary-soft)",
+                    borderColor: "var(--color-success-border)",
+                  }}
+                >
+                  0{index + 1}
+                </span>
+                <h3 className="mt-4 text-base font-semibold">{pillar.title}</h3>
+                <p
+                  className="mt-2 text-xs leading-relaxed sm:text-sm"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  {pillar.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Live System Health Verification */}
+        <HealthStatusCard />
+      </main>
+
+      <footer
+        className="border-t"
+        style={{
+          backgroundColor: "var(--color-sidebar)",
+          borderColor: "var(--color-border)",
+        }}
+      >
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center sm:px-6">
+          <BrandLogo variant="compact" />
+          <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+            {STRINGS.landing.footerNotice}
+          </p>
+        </div>
+      </footer>
+    </div>
   );
 }
