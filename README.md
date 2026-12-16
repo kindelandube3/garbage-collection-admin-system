@@ -48,6 +48,17 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 You can also test the starter backend API directly at [http://localhost:3000/api/health](http://localhost:3000/api/health).
 
+## Database Setup (Supabase)
+
+- **Schema diagram & table docs:** [`docs/database-schema.md`](docs/database-schema.md)
+- **Initial migration:** [`supabase/migrations/0001_initial_schema.sql`](supabase/migrations/0001_initial_schema.sql)
+
+To apply the first migration in Supabase:
+1. Create a project in [Supabase](https://supabase.com/).
+2. Copy your **Project URL** and **Service Role Key** (Settings → API) into `.env.local` as `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+3. Open **SQL Editor** in Supabase, paste the contents of `supabase/migrations/0001_initial_schema.sql`, and click **Run**.
+4. Open **Table Editor** to verify all 8 tables (`companies`, `users`, `areas`, `plans`, `customers`, `bills`, `payments`, `messages`) were created.
+
 ## Available Scripts
 
 - `npm run dev` — Start the local development server
