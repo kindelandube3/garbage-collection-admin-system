@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HealthStatusCard } from "@/components/HealthStatusCard";
 import { STRINGS } from "@/lib/strings";
 
@@ -20,6 +21,25 @@ export default function HomePage() {
         <p className="text-base" style={{ color: "var(--color-text-muted)" }}>
           {STRINGS.app.subtitle}
         </p>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <Link
+            href="/login"
+            className="rounded-lg px-4 py-2 text-sm font-semibold text-white"
+            style={{ backgroundColor: "var(--color-primary)" }}
+          >
+            {STRINGS.app.goToLoginButton}
+          </Link>
+          <Link
+            href="/dashboard"
+            className="rounded-lg border px-4 py-2 text-sm font-semibold"
+            style={{
+              borderColor: "var(--color-border)",
+              color: "var(--color-text)",
+            }}
+          >
+            {STRINGS.app.goToDashboardButton}
+          </Link>
+        </div>
       </header>
 
       <HealthStatusCard />
