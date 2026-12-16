@@ -428,6 +428,28 @@ export async function createAssignment(
   }
 ) {
   const supabase = getSupabaseServerClient();
+
+  // Workflow F/I: Prevent assigning vehicles that are under maintenance or out of service
+  if (input.vehicle_id) {
+    const { data: vehicle, error: vehErr } = await supabase
+      .from("vehicles")
+      .select("id, registration_number, status")
+      .eq("company_id", companyId)
+      .eq("id", input.vehicle_id)
+      .maybeSingle();
+
+    if (vehErr) throw new Error(formatDbError(vehErr));
+    if (!vehicle) throw new Error("Selected vehicle was not found.");
+    if (
+      vehicle.status === "under_maintenance" ||
+      vehicle.status === "out_of_service"
+    ) {
+      throw new Error(
+        `Vehicle ${vehicle.registration_number} is currently ${String(vehicle.status).replace("_", " ")} and cannot be assigned.`
+      );
+    }
+  }
+
   const { data, error } = await supabase
     .from("collection_assignments")
     .insert({
