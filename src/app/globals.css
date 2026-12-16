@@ -84,6 +84,40 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Editorial italic display accent — use sparingly for headline emphasis */
+.font-editorial-italic {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle animated underline interaction for links */
+.eco-link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.eco-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1.5px;
+  width: 100%;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition-fast);
+}
+
+.eco-link-underline:hover::after,
+.eco-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
 /* Surfaces & restrained elevation */
 .eco-card {
   background-color: var(--color-surface);

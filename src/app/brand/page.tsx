@@ -1,6 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import {
+  DataTable,
+  type DataTableColumn,
+  EmptyState,
+  ErrorBanner,
+  StatCard,
+  StatusBadge,
+} from "@/components/ui";
+import { formatCurrency } from "@/lib/format";
 import { STRINGS } from "@/lib/strings";
 import { BRAND_CONFIG, BRAND_SWATCHES } from "@/lib/theme";
 
@@ -13,19 +22,19 @@ const SYNTHETIC_KPI_CARDS = [
   },
   {
     label: "Collected This Month (Example)",
-    value: "ZMW 28,450.00",
+    value: formatCurrency(28450),
     delta: "81.4% collection rate",
     tone: "success" as const,
   },
   {
     label: "Due in 5 Days (Example)",
-    value: "ZMW 4,120.00",
+    value: formatCurrency(4120),
     delta: "62 unpaid bills",
     tone: "warning" as const,
   },
   {
     label: "Overdue Balance (Example)",
-    value: "ZMW 2,380.00",
+    value: formatCurrency(2380),
     delta: "19 overdue accounts",
     tone: "danger" as const,
   },
@@ -240,7 +249,13 @@ export default function BrandPreviewPage() {
                 Inter · Interface & Headings
               </span>
               <p className="text-3xl font-bold tracking-tight">
-                Heading 1 · Operations Overview
+                Heading 1 · Operations{" "}
+                <span
+                  className="font-editorial-italic text-4xl"
+                  style={{ color: "var(--color-primary-soft)" }}
+                >
+                  Overview
+                </span>
               </p>
               <p className="text-xl font-semibold tracking-tight">
                 Heading 2 · Monthly Collection Summary
@@ -251,7 +266,14 @@ export default function BrandPreviewPage() {
               >
                 Body Copy · Track active households and commercial routes,
                 reconcile staff-recorded payments, and schedule approved
-                WhatsApp collection notices with clear status visibility.
+                WhatsApp collection notices with clear status visibility.{" "}
+                <Link
+                  href="/login"
+                  className="eco-link-underline font-medium"
+                  style={{ color: "var(--color-primary-soft)" }}
+                >
+                  Animated underline link →
+                </Link>
               </p>
               <p
                 className="text-xs font-semibold uppercase tracking-[0.12em]"
@@ -458,7 +480,7 @@ export default function BrandPreviewPage() {
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-bold tracking-tight">
-              5. Dashboard Statistic Cards (Synthetic ZMW Example)
+              5. Reusable StatCard Primitives (Synthetic ZMW Example)
             </h2>
             <span
               className="text-xs"
@@ -469,95 +491,93 @@ export default function BrandPreviewPage() {
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SYNTHETIC_KPI_CARDS.map((card) => (
-              <div
+              <StatCard
                 key={card.label}
-                className="eco-card eco-card-interactive p-5"
-              >
-                <p
-                  className="text-xs font-medium"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  {card.label}
-                </p>
-                <p className="font-mono-numeric mt-2 text-2xl font-bold tracking-tight">
-                  {card.value}
-                </p>
-                <span
-                  className="mt-3 inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"
-                  style={badgeStyles(card.tone)}
-                >
-                  {card.delta}
-                </span>
-              </div>
+                label={card.label}
+                value={card.value}
+                badgeLabel={card.delta}
+                badgeTone={card.tone}
+              />
             ))}
           </div>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-xl font-bold tracking-tight">
-            6. Customer & Billing Table Specimen (Synthetic ZMW Example)
+            6. Reusable DataTable, Empty & Error States (S7 Primitives)
           </h2>
-          <div className="eco-card overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <thead>
-                  <tr
-                    className="border-b text-xs uppercase tracking-wider"
-                    style={{
-                      backgroundColor: "var(--color-sidebar)",
-                      borderColor: "var(--color-border)",
-                      color: "var(--color-text-muted)",
-                    }}
-                  >
-                    <th className="px-4 py-3 font-semibold">Invoice</th>
-                    <th className="px-4 py-3 font-semibold">Customer</th>
-                    <th className="px-4 py-3 font-semibold">WhatsApp</th>
-                    <th className="px-4 py-3 font-semibold">Area</th>
-                    <th className="px-4 py-3 font-semibold">Amount</th>
-                    <th className="px-4 py-3 font-semibold">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SYNTHETIC_TABLE_ROWS.map((row) => (
-                    <tr
-                      key={row.id}
-                      className="border-b transition-colors last:border-b-0 hover:bg-[var(--color-surface-elevated)]"
-                      style={{ borderColor: "var(--color-border)" }}
+          <DataTable
+            rows={SYNTHETIC_TABLE_ROWS}
+            rowKey={(row) => row.id}
+            columns={
+              [
+                {
+                  key: "id",
+                  header: "Invoice",
+                  render: (row) => (
+                    <span
+                      className="font-mono-numeric text-xs"
+                      style={{ color: "var(--color-primary-soft)" }}
                     >
-                      <td
-                        className="font-mono-numeric px-4 py-3.5 text-xs"
-                        style={{ color: "var(--color-primary-soft)" }}
-                      >
-                        {row.id}
-                      </td>
-                      <td className="px-4 py-3.5 font-medium">{row.customer}</td>
-                      <td
-                        className="font-mono-numeric px-4 py-3.5 text-xs"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        {row.whatsapp}
-                      </td>
-                      <td
-                        className="px-4 py-3.5 text-xs"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        {row.area}
-                      </td>
-                      <td className="font-mono-numeric px-4 py-3.5 font-semibold">
-                        {row.amount}
-                      </td>
-                      <td className="px-4 py-3.5">
-                        <span
-                          className="inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold"
-                          style={badgeStyles(row.tone)}
-                        >
-                          {row.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      {row.id}
+                    </span>
+                  ),
+                },
+                {
+                  key: "customer",
+                  header: "Customer",
+                  render: (row) => <span className="font-medium">{row.customer}</span>,
+                },
+                {
+                  key: "whatsapp",
+                  header: "WhatsApp",
+                  render: (row) => (
+                    <span
+                      className="font-mono-numeric text-xs"
+                      style={{ color: "var(--color-text-muted)" }}
+                    >
+                      {row.whatsapp}
+                    </span>
+                  ),
+                },
+                {
+                  key: "area",
+                  header: "Area",
+                  render: (row) => (
+                    <span className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+                      {row.area}
+                    </span>
+                  ),
+                },
+                {
+                  key: "amount",
+                  header: "Amount",
+                  align: "right",
+                  render: (row) => (
+                    <span className="font-mono-numeric font-semibold">{row.amount}</span>
+                  ),
+                },
+                {
+                  key: "status",
+                  header: "Status",
+                  render: (row) => (
+                    <StatusBadge label={row.status} tone={row.tone} withDot />
+                  ),
+                },
+              ] satisfies DataTableColumn<(typeof SYNTHETIC_TABLE_ROWS)[number]>[]
+            }
+          />
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <EmptyState
+              title="Empty State Specimen"
+              description="Shown across Areas, Customers, Bills, and Message logs when a filter matches zero records."
+            />
+            <div className="flex flex-col justify-center">
+              <ErrorBanner
+                title="API Error Banner Specimen"
+                message="Example server error banner used across forms and data views when an API request fails."
+              />
             </div>
           </div>
         </section>

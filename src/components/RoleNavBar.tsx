@@ -357,7 +357,7 @@ export function RoleNavBar({ children }: RoleNavBarProps) {
       {/* Desktop vertical sidebar */}
       <aside
         className={`hidden shrink-0 border-r transition-all duration-200 lg:block ${
-          isCollapsed ? "w-20" : "w-64"
+          isCollapsed ? "w-20" : "w-[264px]"
         }`}
         style={{
           backgroundColor: "var(--color-sidebar)",
@@ -397,7 +397,7 @@ export function RoleNavBar({ children }: RoleNavBarProps) {
             borderColor: "var(--color-border)",
           }}
         >
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex flex-1 items-center gap-3">
               <button
                 type="button"
@@ -430,6 +430,8 @@ export function RoleNavBar({ children }: RoleNavBarProps) {
                   <path d="m20 20-3.5-3.5" strokeLinecap="round" />
                 </svg>
                 <input
+                  id="topbar-search"
+                  name="search"
                   type="search"
                   disabled
                   aria-label={STRINGS.shell.searchPlaceholder}
@@ -440,11 +442,13 @@ export function RoleNavBar({ children }: RoleNavBarProps) {
             </div>
 
             <div className="flex items-center gap-3">
-              {/* Notification area presentation (explicitly non-interactive until Phase 2) */}
-              <div
+              {/* Notification area presentation (disabled button until Phase 2) */}
+              <button
+                type="button"
+                disabled
                 title={STRINGS.shell.notificationsTooltip}
                 aria-label={STRINGS.shell.notificationsTooltip}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border opacity-70"
+                className="flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg border opacity-70"
                 style={{
                   borderColor: "var(--color-border)",
                   backgroundColor: "var(--color-surface)",
@@ -455,7 +459,7 @@ export function RoleNavBar({ children }: RoleNavBarProps) {
                   <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 7h18s-3 0-3-7" />
                   <path d="M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" />
                 </svg>
-              </div>
+              </button>
 
               {session && (
                 <div className="relative" ref={accountMenuRef}>

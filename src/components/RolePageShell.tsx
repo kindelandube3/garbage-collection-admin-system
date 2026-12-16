@@ -15,7 +15,7 @@ export function RolePageShell({
 }: RolePageShellProps) {
   return (
     <RoleNavBar>
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <section className="eco-card eco-animate-enter relative overflow-hidden">
           <div className="relative min-h-[210px] p-6 sm:p-8">
             <Image
